@@ -27,6 +27,7 @@ public enum IcoEnum {
     vue("vue.svg"),
     web("web.png"),
     word("word.png"),
+    markdown("markdown.svg"),
     wuliHub("WuliHub.png"),
     xxlJob("xxlJob.png"),
     zentao("zentao.png");
