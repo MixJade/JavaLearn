@@ -33,4 +33,6 @@ public interface IExamQuestService extends IService<ExamQuest> {
      * @return 题目主干/解析是否更新成功
      */
     boolean saveQuestAll(QuestAndOptVo questAndOptVo);
+
+    void refreshPaperScore(Integer questId);
 }

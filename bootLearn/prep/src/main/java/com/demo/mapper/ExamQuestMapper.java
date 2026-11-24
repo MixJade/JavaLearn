@@ -21,4 +21,7 @@ public interface ExamQuestMapper extends BaseMapper<ExamQuest> {
 
     // 通过题源主键查询图片列表
     List<Integer> queryImgListByCate(Integer cateId);
+
+    // 刷新试卷的总分
+    void refreshPaperScore(Integer questId);
 }

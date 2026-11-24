@@ -104,6 +104,17 @@ public class ExamQuestServiceImpl extends ServiceImpl<ExamQuestMapper, ExamQuest
             // 按 list 顺序批量插入，自增主键的递增顺序即为选项顺序
             examQuestOptService.saveBatch(optList);
         }
+
+        // 3.刚新增时题目分值没计算，回写试卷总分
+        refreshPaperScore(questId);
         return questSaved;
+    }
+
+    /**
+     * 刷新试卷的总分
+     */
+    @Override
+    public void refreshPaperScore(Integer questId) {
+        baseMapper.refreshPaperScore(questId);
     }
 }

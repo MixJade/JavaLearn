@@ -14,4 +14,10 @@
         FROM source_image
         WHERE category_id = #{cateId}
     </select>
+    <!--刷新试卷的总分-->
+    <update id="refreshPaperScore">
+        UPDATE exam_paper p
+        SET p.total_score = (SELECT COALESCE(SUM(q.score), 0) FROM exam_quest q WHERE q.paper_id = p.paper_id)
+        WHERE p.paper_id = (SELECT q2.paper_id FROM exam_quest q2 WHERE q2.quest_id = #{questId})
+    </update>
 </mapper>

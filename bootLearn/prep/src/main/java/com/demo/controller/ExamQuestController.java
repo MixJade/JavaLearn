@@ -35,12 +35,14 @@ public class ExamQuestController {
     @DeleteMapping("/{id}")
     public Result delete(@PathVariable Integer id) {
         boolean deleteRes = examQuestService.removeById(id);
+        if (deleteRes) examQuestService.refreshPaperScore(id);
         return Result.choice("删除", deleteRes);
     }
 
     @PutMapping
     public Result update(@RequestBody ExamQuest examQuest) {
         boolean updateRes = examQuestService.updQuest(examQuest);
+        if (updateRes) examQuestService.refreshPaperScore(examQuest.getQuestId());
         return Result.choice("修改", updateRes);
     }
 
