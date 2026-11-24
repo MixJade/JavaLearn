@@ -32,22 +32,23 @@ public class ExamPaperServiceImpl extends ServiceImpl<ExamPaperMapper, ExamPaper
 
     @Override
     public PaperDetailVo getPaperDetail(Integer id) {
-        // 1.试卷本体：试卷页顶部展示试卷名 / 总分 / 时长
+        // 试卷本体：试卷页顶部展示试卷名 / 总分 / 时长
         ExamPaper examPaper = getById(id);
         if (examPaper == null) return new PaperDetailVo(null, List.of());
+        return new PaperDetailVo(examPaper, getQuestAndOpts(id));
+    }
 
-        // 2.整卷题目：题目序号升序（纸质试卷的展示顺序必须稳定，不能靠数据库默认顺序）
-        List<ExamQuest> questList = baseMapper.getQuestsByPaper(id);
-        if (questList.isEmpty()) return new PaperDetailVo(examPaper, List.of());
+    @Override
+    public List<QuestAndOptVo> getQuestAndOpts(Integer paperId) {
+        // 1.整卷题目：题目序号升序（纸质试卷的展示顺序必须稳定，不能靠数据库默认顺序）
+        List<ExamQuest> questList = baseMapper.getQuestsByPaper(paperId);
+        if (questList.isEmpty()) return List.of();
 
-        // 3.整卷选项一次查完
-        Map<Integer, List<ExamQuestOpt>> optGroup = baseMapper.getOptsByPaper(id).stream()
+        // 2.整卷选项一次查完，按题目分组：没有选项的题目给空列表
+        Map<Integer, List<ExamQuestOpt>> optGroup = baseMapper.getOptsByPaper(paperId).stream()
                 .collect(Collectors.groupingBy(ExamQuestOpt::getQuestId));
-
-        // 4.按题目分组，没有选项的题目给空列表
-        List<QuestAndOptVo> questAndOptList = questList.stream()
+        return questList.stream()
                 .map(quest -> new QuestAndOptVo(quest, optGroup.getOrDefault(quest.getQuestId(), List.of())))
                 .toList();
-        return new PaperDetailVo(examPaper, questAndOptList);
     }
 }

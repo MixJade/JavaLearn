@@ -4,7 +4,63 @@
     <!-- 分页查询-->
     <select id="getByPage" resultType="com.demo.model.entity.RecordPaper">
         SELECT 
-        record_id, paper_id, finish_score, is_finish, start_time, finish_time
+        record_id, paper_id, finish_score, start_time, finish_time
         FROM record_paper
+    </select>
+
+    <!-- 刷题选择界面：试卷本体 + 题目数量 + 已做次数 -->
+    <select id="getPracticeList" resultType="com.demo.model.vo.PracticePaperVo">
+        SELECT p.paper_id,
+               p.paper_name,
+               sc.category_name,
+               p.total_score,
+               p.duration,
+               (SELECT COUNT(*) FROM exam_quest q WHERE q.paper_id = p.paper_id) AS quest_count,
+               (SELECT COUNT(*) FROM record_paper r WHERE r.paper_id = p.paper_id) AS practice_count
+        FROM exam_paper p
+                 LEFT JOIN source_category sc ON sc.category_id = p.category_id
+        ORDER BY p.paper_id
+    </select>
+
+    <!-- 历史做题记录：耗时由开始/完成时间差算出，不额外存字段 -->
+    <select id="getHistory" resultType="com.demo.model.vo.RecordHistoryVo">
+        SELECT r.record_id,
+               r.paper_id,
+               p.paper_name,
+               r.finish_score,
+               p.total_score,
+               (SELECT COUNT(*) FROM record_quest rq WHERE rq.record_id = r.record_id) AS quest_count,
+               (SELECT COUNT(*) FROM record_quest rq
+                WHERE rq.record_id = r.record_id AND rq.score &gt; 0) AS correct_count,
+               TIMESTAMPDIFF(SECOND, r.start_time, r.finish_time) AS duration,
+               r.start_time,
+               r.finish_time
+        FROM record_paper r
+                 LEFT JOIN exam_paper p ON p.paper_id = r.paper_id
+        <where>
+            <if test="paperId != null">
+                r.paper_id = #{paperId}
+            </if>
+        </where>
+        ORDER BY r.record_id DESC
+    </select>
+
+    <!-- 逐题结果：题目内容 / 解析 / 满分回查题目表 -->
+    <select id="getRecordQuests" resultType="com.demo.model.vo.QuestResultVo">
+        SELECT rq.quest_id,
+               rq.quest_no,
+               rq.quest_type,
+               q.quest_content,
+               q.quest_analysis,
+               rq.op_id           AS op_id,
+               rq.op_name         AS my_answer,
+               rq.correct_op_name AS correct_answer,
+               rq.score,
+               q.score            AS full_score,
+               (rq.score &gt; 0)    AS correct
+        FROM record_quest rq
+                 LEFT JOIN exam_quest q ON q.quest_id = rq.quest_id
+        WHERE rq.record_id = #{recordId}
+        ORDER BY rq.quest_no, rq.quest_record_id
     </select>
 </mapper>

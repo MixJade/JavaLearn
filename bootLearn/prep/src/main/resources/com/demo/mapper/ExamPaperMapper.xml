@@ -21,6 +21,7 @@
                quest_type,
                opt_layout,
                quest_content,
+               quest_analysis,
                quest_no,
                have_img,
                img_name,

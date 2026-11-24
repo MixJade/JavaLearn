@@ -101,11 +101,10 @@ create table record_paper
 (
     record_id    int auto_increment comment '记录主键'
         primary key,
-    paper_id     int        not null comment '试卷主键',
+    paper_id     int      not null comment '试卷主键',
     finish_score int comment '最终得分',
-    is_finish    tinyint(1) not null default 0 comment '是否完成',
-    start_time   datetime   not null comment '开始时间',
-    finish_time  datetime            DEFAULT NULL COMMENT '完成时间'
+    start_time   datetime not null comment '开始时间',
+    finish_time  datetime not null comment '完成时间'
 ) comment '试卷记录表';
 
 # 题目记录表 记录做过的题目
@@ -117,6 +116,7 @@ create table record_quest
     quest_id        int not null comment '题目主键',
     quest_type      int not null comment '题目类型,1选择,2填空,3大题',
     quest_no        int not null comment '题目序号',
+    op_id           int comment '选中的选项主键(选择题)',
     op_name         varchar(50) comment '选项(A,B,略,填空)',
     correct_op_name varchar(50) comment '正确选项',
     score           int not null default 0 comment '得分'

@@ -47,6 +47,11 @@ public class RecordQuest implements Serializable {
     private Integer questNo;
 
     /**
+     * 选中的选项主键(选择题)
+     */
+    private Integer opId;
+
+    /**
      * 选项(A,B,略,填空)
      */
     private String opName;
@@ -99,6 +104,14 @@ public class RecordQuest implements Serializable {
 
     public void setQuestNo(Integer questNo) {
         this.questNo = questNo;
+    }
+
+    public Integer getOpId() {
+        return opId;
+    }
+
+    public void setOpId(Integer opId) {
+        this.opId = opId;
     }
 
     public String getOpName() {

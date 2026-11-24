@@ -38,11 +38,6 @@ public class RecordPaper implements Serializable {
     private Integer finishScore;
 
     /**
-     * 是否完成
-     */
-    private Boolean isFinish;
-
-    /**
      * 开始时间
      */
     private LocalDateTime startTime;
@@ -74,14 +69,6 @@ public class RecordPaper implements Serializable {
 
     public void setFinishScore(Integer finishScore) {
         this.finishScore = finishScore;
-    }
-
-    public Boolean getIsFinish() {
-        return isFinish;
-    }
-
-    public void setIsFinish(Boolean isFinish) {
-        this.isFinish = isFinish;
     }
 
     public LocalDateTime getStartTime() {
