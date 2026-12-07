@@ -66,7 +66,8 @@ public class CheckM3u8 {
                     .append(dupTsNames.get(0).time1().replace("#EXTINF:", ""))
                     .append("\n");
             for (TsFileGroup dupTsName : dupTsNames) {
-                outStr.append(dupTsName.tsName())
+                outStr.append("列表开头：")
+                        .append(dupTsName.tsName())
                         .append("\n");
             }
         }
