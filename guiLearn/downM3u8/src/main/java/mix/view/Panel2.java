@@ -181,9 +181,13 @@ public class Panel2 extends JPanel implements ActionListener {
         }
         // 最后总结
         if (downTsData.getErrCount() > 0) {
-            JOptionPane.showMessageDialog(null, "有部分ts下载失败,请重下", "错误", JOptionPane.ERROR_MESSAGE);
             saveTsBtn.setText("重下失败Ts");
             downTsData.writeDealItemToFile();
+            // 生成失败清单(只给人看,不参与程序运行)
+            String failListPath = downTsData.writeFailItemToFile();
+            String failMsg = "有部分ts下载失败,请重下";
+            if (failListPath != null) failMsg += "\n失败清单:\n" + failListPath;
+            JOptionPane.showMessageDialog(null, failMsg, "错误", JOptionPane.ERROR_MESSAGE);
             saveTsBtn.setEnabled(true);
         } else
             JOptionPane.showMessageDialog(null, "ts下载完毕", "反馈", JOptionPane.INFORMATION_MESSAGE);
