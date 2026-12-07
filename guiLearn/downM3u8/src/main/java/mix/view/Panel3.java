@@ -140,9 +140,9 @@ public class Panel3 extends JPanel implements ActionListener {
         String saveDirText = saveDir.getText();
         String m3u8Path = Paths.get(saveDirText, m3u8Name.getText()).toString();
         // 设置要显示的长文本
-        String dupTsGroup = CheckM3u8.checkDupTsGroup(m3u8Path);
-        // 设置显示的文本区域
-        JTextArea textArea = new JTextArea(8, 20);
+        String dupTsGroup = CheckM3u8.checkAd(m3u8Path);
+        // 设置显示的文本区域(等宽字体,便于看行号与缩进)
+        JTextArea textArea = new JTextArea(10, 64);
         textArea.setText(dupTsGroup);
         textArea.setEditable(false);
         textArea.setCaretPosition(0);
