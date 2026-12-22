@@ -124,7 +124,7 @@ public class McpServerConfig {
     private CallToolResult handleQueryTableDdl(CallToolRequest request, TableMetadataService service, ObjectMapper objectMapper) {
         try {
             Map<String, Object> args = request.arguments();
-            Long id = asLong(args, "id");
+            Integer id = asInt(args, "id");
             List<String> tableNames = asStringList(args, "tableNames");
             List<TableInfo> tables = service.queryTables(id, tableNames);
             String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(tables);
@@ -149,15 +149,15 @@ public class McpServerConfig {
         return v == null ? null : String.valueOf(v);
     }
 
-    private static Long asLong(Map<String, Object> args, String key) {
+    private static Integer asInt(Map<String, Object> args, String key) {
         Object v = args.get(key);
         if (v == null) {
             return null;
         }
         if (v instanceof Number n) {
-            return n.longValue();
+            return n.intValue();
         }
-        return Long.valueOf(String.valueOf(v));
+        return Integer.valueOf(String.valueOf(v));
     }
 
     private static List<String> asStringList(Map<String, Object> args, String key) {

@@ -40,7 +40,7 @@ public class TableMetadataService {
      * @param tableNames 要查询的表名列表，为空则查询全部表
      * @return 表结构信息列表
      */
-    public List<TableInfo> queryTables(Long configId, List<String> tableNames) {
+    public List<TableInfo> queryTables(Integer configId, List<String> tableNames) {
         DbConfig config = dbConfigService.getById(configId);
         if (config == null) {
             throw new IllegalArgumentException("未找到 ID = " + configId + " 的数据库配置，请先调用 save_db_config 或 list_db_config 查询");
