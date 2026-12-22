@@ -92,7 +92,7 @@ public class McpServerConfig {
     /** 工具1处理器：写入数据库配置 */
     private CallToolResult handleSaveDbConfig(CallToolRequest request, IDbConfigService service) {
         Map<String, Object> args = request.arguments();
-        log.info("[MCP工具调用] 写入数据库配置 入参: dbName={}, dbType={}, dbUrl={}, 用户={}, 密码={}",
+        log.info("[MCP工具调用 写入数据库配置] 入参: dbName={}, dbType={}, dbUrl={}, 用户={}, 密码={}",
                 args.get("dbName"), args.get("dbType"), args.get("dbUrl"), args.get("username"), args.get("password"));
         try {
             DbConfig config = new DbConfig();
@@ -102,31 +102,31 @@ public class McpServerConfig {
             config.setPassword(asString(args, "password"));
             config.setDbType(asString(args, "dbType"));
             Integer id = service.saveReId(config);
-            log.info("[MCP工具调用] 写入数据库配置 成功: dbName={}, 配置ID={}", config.getDbName(), id);
+            log.info("[MCP工具调用 写入数据库配置] 成功: dbName={}, 配置ID={}", config.getDbName(), id);
             return ok("保存成功，数据库配置 ID = " + id);
         } catch (Exception e) {
-            log.error("[MCP工具调用] 写入数据库配置 失败: dbName={}, dbUrl={}", args.get("dbName"), args.get("dbUrl"), e);
+            log.error("[MCP工具调用 写入数据库配置] 失败: dbName={}, dbUrl={}", args.get("dbName"), args.get("dbUrl"), e);
             return error("保存失败: " + e.getMessage());
         }
     }
 
     /** 工具2处理器：查询可查询的数据库列表 */
     private CallToolResult handleListDbConfig(CallToolRequest request, IDbConfigService service) {
-        log.info("[MCP工具调用] list_db_config 调用");
+        log.info("[MCP工具调用 list_db_config] 调用");
         try {
             List<DbConfig> list = service.list();
             if (list.isEmpty()) {
-                log.info("[MCP工具调用] 查询数据库列表 成功: 暂无配置");
+                log.info("[MCP工具调用 查询数据库列表] 成功: 暂无配置");
                 return ok("暂无已保存的数据库配置，可先调用 save_db_config 添加");
             }
             String body = list.stream()
                     .map(c -> String.format("id=%d | 名称=%s | 类型=%s | url=%s",
                             c.getId(), c.getDbName(), c.getDbType(), c.getDbUrl()))
                     .collect(Collectors.joining("\n"));
-            log.info("[MCP工具调用] 查询数据库列表 成功: 共 {} 条配置", list.size());
+            log.info("[MCP工具调用 查询数据库列表] 成功: 共 {} 条配置", list.size());
             return ok("共 " + list.size() + " 条数据库配置：\n" + body);
         } catch (Exception e) {
-            log.error("[MCP工具调用] 查询数据库列表 失败", e);
+            log.error("[MCP工具调用 查询数据库列表] 失败", e);
             return error("查询失败: " + e.getMessage());
         }
     }
@@ -136,14 +136,14 @@ public class McpServerConfig {
         Map<String, Object> args = request.arguments();
         Integer id = asInt(args, "id");
         List<String> tableNames = asStringList(args, "tableNames");
-        log.info("[MCP工具调用] 查询表结构 入参: id={}, tableNames={}", id, tableNames);
+        log.info("[MCP工具调用 查询表结构] 入参: id={}, tableNames={}", id, tableNames);
         try {
             List<TableInfo> tables = service.queryTables(id, tableNames);
             String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(tables);
-            log.info("[MCP工具调用] 查询表结构 成功: id={}, 返回 {} 张表, 结果长度={} 字符", id, tables.size(), json.length());
+            log.info("[MCP工具调用 查询表结构] 成功: id={}, 返回 {} 张表, 结果长度={} 字符", id, tables.size(), json.length());
             return ok("共 " + tables.size() + " 张表：\n" + json);
         } catch (Exception e) {
-            log.error("[MCP工具调用] 查询表结构 失败: id={}, tableNames={}", id, tableNames, e);
+            log.error("[MCP工具调用 查询表结构] 失败: id={}, tableNames={}", id, tableNames, e);
             return error("查询失败: " + e.getMessage());
         }
     }

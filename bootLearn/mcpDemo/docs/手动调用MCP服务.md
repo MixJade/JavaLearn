@@ -10,6 +10,8 @@
 npx @modelcontextprotocol/inspector http://localhost:23048/mcp
 ```
 
+> 注：如果启动后能看到页面，但一直弹连接失败，可能因为`Transport Type`是默认的`STDIO`，在页面上改成`Streamable HTTP`就行
+
 在 Inspector 中依次调用三个工具（`save_db_config` → `list_db_config` → `query_table_ddl`）即可看到完整效果。
 
 ## 方式二：接入 AI 客户端（以 llama-server 为例）
