@@ -19,24 +19,29 @@
                IF(IS_NULLABLE = 'YES', NULL, 'Y') AS isNotNull,
                COLUMN_DEFAULT                     AS defaultVal
         FROM INFORMATION_SCHEMA.COLUMNS
-        WHERE TABLE_NAME = #{tableName}
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = #{tableName}
+        order by ORDINAL_POSITION
     </select>
     <!--查询表的名称-->
     <select id="queryTableName" resultType="work.model.entity.TableName">
         SELECT TABLE_NAME    AS tableName,
                TABLE_COMMENT AS comments
         FROM information_schema.TABLES
-        WHERE TABLE_NAME = #{tableName}
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = #{tableName}
     </select>
     <!--查询表的原始字段DDL-->
     <select id="queryOriTabField" resultType="work.model.entity.OriTabCol">
-        select column_name                   as columnname,
-               data_type                     as datatype,
-               numeric_precision             as numpre,
-               numeric_scale                 as numsca,
-               column_comment                as comments,
-               if(column_key = 'PRI', 1, 0)  as ispri
+        select column_name                  as columnname,
+               data_type                    as datatype,
+               numeric_precision            as numpre,
+               numeric_scale                as numsca,
+               column_comment               as comments,
+               if(column_key = 'PRI', 1, 0) as ispri
         from information_schema.columns
-        where table_name = #{tablename}
+        where table_schema = DATABASE()
+          AND table_name = #{tablename}
+        order by ORDINAL_POSITION
     </select>
 </mapper>

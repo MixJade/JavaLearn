@@ -7,6 +7,9 @@
 <#-- @formatter:off -->
 package ${pack}.model.entity;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+
 <#list tab.pkgList() as pkg>
 import ${pkg};
 </#list>
