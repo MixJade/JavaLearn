@@ -16,5 +16,5 @@ create table db_config
 
 -- 示例数据（可选）：可通过 save_db_config 工具写入，也可直接 INSERT
 INSERT INTO db_config (db_name, db_url, username, password, db_type)
-VALUES ('本地MySQL', 'jdbc:mysql://localhost:3306/play?useSSL=false&serverTimezone=Asia/Shanghai', 'root', 'MC@:(==ni2024',
+VALUES ('本地MySQL-play', 'jdbc:mysql://localhost:3306/play?useSSL=false&serverTimezone=Asia/Shanghai', 'root', 'MC@:(==ni2024',
         'mysql');

@@ -112,7 +112,7 @@ public class McpServerConfig {
 
     /** 工具2处理器：查询可查询的数据库列表 */
     private CallToolResult handleListDbConfig(CallToolRequest request, IDbConfigService service) {
-        log.info("[MCP工具调用 list_db_config] 调用");
+        log.info("[MCP工具调用 查询数据库列表] 调用");
         try {
             List<DbConfig> list = service.list();
             if (list.isEmpty()) {
