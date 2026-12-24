@@ -35,6 +35,7 @@ public class LlamaService {
 
     // ===================== 静态全局对象 =====================
     private static final RestTemplate restTemplate = new RestTemplate();
+    private static final List<ChatMessage> historyMsg = new ArrayList<>();
 
     /**
      * llama-server 存活状态（全局共享、多线程可见）
@@ -115,7 +116,9 @@ public class LlamaService {
             log.info("发送消息：{}", sendMsg);
             List<ChatMessage> chatMessages = new ArrayList<>();
             chatMessages.add(new ChatMessage("system", buildSystemPrompt(sendMsg)));
-            chatMessages.add(new ChatMessage("user", sendMsg));
+            // ai每次对话都要读取历史聊天
+            historyMsg.add(new ChatMessage("user", sendMsg));
+            chatMessages.addAll(historyMsg);
             ChatRequest request = ChatRequest.buildReq(chatMessages);
 
             String url = "http://127.0.0.1:" + llamaPort + "/v1/chat/completions";
@@ -129,6 +132,7 @@ public class LlamaService {
                 AiMsg aiMsg = response.choices().get(0).message();
                 log.info("AI思考：{}", aiMsg.reasoning_content());
                 log.info("AI回答：{}", aiMsg.content());
+                historyMsg.add(new ChatMessage("assistant", aiMsg.content()));
                 return aiMsg;
             }
             return AiMsg.sysMsg("暂无回答");
