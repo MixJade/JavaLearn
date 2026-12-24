@@ -75,18 +75,41 @@ public class LlamaService {
     }
 
     public static String chat(String userInput) {
-        String chatAi = chatAi(userInput);
-        return Message.getUserMsg(new UserVo("千问", "#2233fd", "千"), chatAi);
+        AiMsg result = chatAi(userInput);
+        return Message.getUserMsg(new UserVo("千问", "#2233fd", "千"), toHtml(result), true);
+    }
+
+    /**
+     * 把 AI 回答组装成 HTML
+     */
+    private static String toHtml(AiMsg result) {
+        String content = escapeHtml(result.content() == null ? "" : result.content());
+        String reasoning = result.reasoning_content();
+        if (reasoning == null || reasoning.isBlank()) {
+            return content;
+        }
+        return "<details style=\"color:#909399\"><summary>思考过程</summary><div>" + escapeHtml(reasoning) + "</div></details><div>" + content + "</div>";
+    }
+
+    /**
+     * HTML 转义，避免思考/回答内容破坏页面结构
+     */
+    private static String escapeHtml(String text) {
+        return text.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;")
+                .replace("'", "&#39;");
     }
 
     /**
      * 核心：AI 对话（静态 + 多线程安全）
      */
-    private static String chatAi(String userInput) {
+    private static AiMsg chatAi(String userInput) {
         try {
             Message userMsg = JsonUtil.strToObj(userInput, Message.class);
             if (userMsg == null) {
-                return "用户消息解析异常";
+                return AiMsg.sysMsg("用户消息解析异常");
             }
             String sendMsg = userMsg.message();
             log.info("发送消息：{}", sendMsg);
@@ -106,12 +129,12 @@ public class LlamaService {
                 AiMsg aiMsg = response.choices().get(0).message();
                 log.info("AI思考：{}", aiMsg.reasoning_content());
                 log.info("AI回答：{}", aiMsg.content());
-                return aiMsg.content();
+                return aiMsg;
             }
-            return "暂无回答";
+            return AiMsg.sysMsg("暂无回答");
         } catch (Exception e) {
             log.error("AI对话异常：{}", e.getMessage());
-            return "服务异常，请稍后再试";
+            return AiMsg.sysMsg("服务异常，请稍后再试");
         }
     }
 
